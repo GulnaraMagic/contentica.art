@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Contentica.art — сайты и маркетинг со смыслом. Создание сайтов, маркетинговые услуги и визуальная упаковка для бизнеса.">
+<title>Contentica.art — сайты и маркетинг со смыслом</title>
+<style>
+:root{
+  --bg:#f8f3f1;
+  --paper:#f7eded;
+  --pink:#db7e97;
+  --pink-dark:#a61f53;
+  --pink-deep:#8e0f41;
+  --ink:#1e1719;
+  --muted:#64585d;
+  --line:#ead6dd;
+  --card:#fffaf9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font:16px/1.55 Inter, Arial, sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit}
+img{max-width:100%;display:block}
+button,input,textarea{font:inherit}
+.wrap{width:min(1320px,92%);margin:0 auto}
+.section-wrap{width:min(1200px,92%);margin:0 auto}
+header{position:sticky;top:0;z-index:30;background:rgba(219,126,151,.94);backdrop-filter:blur(10px)}
+nav{min-height:88px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;text-decoration:none;line-height:0}
+.logo-image{display:block;width:clamp(255px,18.5vw,370px);height:auto}
+
+
+.menu{display:flex;justify-content:center;gap:34px;align-items:center;font-size:15px;font-weight:500}
+.menu a{text-decoration:none;opacity:.95}
+.menu a:hover,.menu a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.top-contacts{display:flex;align-items:center;gap:16px}
+.icon-link{width:44px;height:44px;border:2px solid rgba(30,23,25,.88);border-radius:12px;display:grid;place-items:center;text-decoration:none;background:rgba(255,255,255,.08);transition:.2s}
+.icon-link:hover{transform:translateY(-2px);background:rgba(255,255,255,.18)}
+.icon-link svg{width:25px;height:25px;stroke:#1e1719}
+.mobile-toggle{display:none;border:1px solid rgba(30,23,25,.22);background:transparent;border-radius:10px;padding:10px 12px}
+
+.hero-shell{background:linear-gradient(180deg, var(--pink) 0 34%, var(--paper) 34% 100%);overflow:hidden}
+.hero{position:relative;min-height:760px;padding:22px 0 90px}
+.hero-label{padding-top:82px;font-size:20px;font-weight:500;position:relative;z-index:2}
+.hero-stage{position:relative;margin-top:18px;background:rgba(255,249,250,.68);border-radius:34px;box-shadow:0 30px 80px rgba(122,36,71,.14);min-height:520px;padding:72px 56px 56px;display:grid;grid-template-columns:1.02fr .98fr;gap:20px;align-items:center;overflow:hidden}
+.hero-copy{position:relative;z-index:2;max-width:560px}
+.hero-copy h1{font-size:clamp(54px,7vw,98px);line-height:.95;letter-spacing:-.055em;margin:0 0 22px;font-weight:900}
+.hero-copy h1 em{font-style:italic;font-weight:700}
+.hero-copy p{font-size:21px;line-height:1.4;color:var(--ink);max-width:620px;margin:0 0 28px}
+.actions{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:999px;padding:18px 34px;font-weight:700;font-size:18px;transition:.2s;border:2px solid transparent}
+.btn-primary{background:linear-gradient(180deg,#b31656,#8e0f41);color:#fff;box-shadow:0 10px 24px rgba(158,22,76,.18)}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-link{padding:0;border-radius:0;background:none;color:var(--ink);font-size:18px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.hero-visual{position:relative;height:100%;min-height:430px;z-index:1}
+.figure-top{position:absolute;right:140px;top:-120px;width:170px;height:230px;background:linear-gradient(180deg,#c34c78,#e6a6b8);border-radius:26px 26px 18px 18px;transform:rotate(8deg);box-shadow:0 20px 30px rgba(0,0,0,.08)}
+.figure-top::before{content:'';position:absolute;left:52px;top:10px;width:62px;height:62px;background:#3f262c;border-radius:50% 50% 42% 42%}
+.figure-top::after{content:'';position:absolute;left:24px;bottom:16px;width:118px;height:120px;border-radius:24px;background:rgba(255,255,255,.18)}
+.browser-card{position:absolute;right:110px;top:28px;width:min(390px,88%);background:#fff;border-radius:26px;box-shadow:0 30px 40px rgba(95,31,55,.22);transform:rotate(-7deg);overflow:hidden}
+.browser-top{height:28px;background:#f7e6eb;border-bottom:1px solid #ecd4dc;display:flex;align-items:center;gap:8px;padding:0 16px}
+.browser-top span{width:9px;height:9px;border-radius:50%;background:#d36989;display:block}
+.browser-body{padding:20px 22px 18px;display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:start}
+.browser-photo{height:180px;border-radius:16px;background:linear-gradient(180deg,#d9e3d7,#b9c6b8);overflow:hidden;position:relative}
+.browser-photo::before{content:'';position:absolute;inset:18px 26px 26px;border-radius:18px;background:radial-gradient(circle at 50% 26%, #eee 0 20px, transparent 21px), linear-gradient(180deg,#e6cabf 0 28%, #d7b3a4 28% 55%, #d4c9bd 55% 100%)}
+.browser-text h3{font-size:14px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px;color:#6b6366}
+.browser-text strong{display:block;font-size:33px;line-height:1.05;letter-spacing:-.04em;margin-bottom:12px}
+.browser-text p{margin:0 0 12px;font-size:12px;color:#4f474a;line-height:1.4}
+.browser-bars div{height:8px;border-radius:8px;background:#f0d7de;margin-bottom:8px}
+.browser-bars div:nth-child(1){width:100%}
+.browser-bars div:nth-child(2){width:78%}
+.browser-bars div:nth-child(3){width:92%}
+.figure-bottom{position:absolute;right:30px;bottom:-12px;width:260px;height:360px;background:linear-gradient(180deg,#af2459,#86123f);border-radius:36px 36px 22px 22px;transform:skewX(-8deg);box-shadow:0 20px 30px rgba(0,0,0,.08)}
+.figure-bottom::before{content:'';position:absolute;left:78px;top:-58px;width:94px;height:94px;border-radius:50%;background:#704d43}
+.figure-bottom::after{content:'';position:absolute;left:26px;top:46px;width:204px;height:110px;border-radius:28px;background:rgba(255,255,255,.08)}
+.hero-shadow{position:absolute;right:130px;top:230px;width:320px;height:320px;background:radial-gradient(circle, rgba(163,64,98,.28), rgba(163,64,98,0) 68%);filter:blur(10px)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:34px auto 0}
+.stats .item{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px}
+.stats strong{display:block;font-size:50px;line-height:1;letter-spacing:-.06em;margin-bottom:8px}
+
+section{padding:88px 0;border-bottom:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:end;margin-bottom:34px}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.18em;font-weight:700;color:#8e0f41;margin-bottom:12px}
+.section-head h2{font-size:clamp(38px,5vw,68px);line-height:1;letter-spacing:-.05em;margin:0}
+.section-head p{margin:0;color:var(--muted);font-size:18px;max-width:58ch}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.projects{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(91,48,60,.04)}
+.card-body{padding:24px}
+.card-body h3{font-size:28px;line-height:1.1;letter-spacing:-.03em;margin:0 0 10px}
+.card-body p{margin:0 0 12px;color:var(--muted)}
+.card-link{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.preview{aspect-ratio:16/10;background:#f0e7e8;display:block;overflow:hidden}
+.preview img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .35s}
+.preview:hover img{transform:scale(1.03)}
+.service-card,.marketing-card{padding:28px;min-height:260px}
+.service-card .price{margin-top:auto;font-size:30px;font-weight:800;letter-spacing:-.04em}
+.service-card .btn-inline{margin-top:18px;display:inline-flex;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#marketing{background:#221d1f;color:#fff}
+#marketing .section-head p{color:#d9c9cf}
+#marketing .card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);box-shadow:none}
+#marketing .marketing-card p{color:#d9c9cf}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}
+.about-photo{border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.about-copy{background:#fff;border:1px solid var(--line);border-radius:28px;padding:32px}
+.about-copy h2{font-size:clamp(38px,4.7vw,62px);line-height:1;letter-spacing:-.05em;margin:0 0 18px}
+.about-copy p{font-size:18px;color:var(--muted)}
+.reviews-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.review{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px}
+.review strong{display:block;font-size:21px;margin-bottom:4px}
+.review .role{display:block;color:#8e0f41;font-weight:700;margin-bottom:14px}
+.review p{margin:0 0 14px;color:var(--muted)}
+.contact{background:linear-gradient(180deg,#d57d95,#c96b86);color:#201518;border-bottom:0}
+.contact-box{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}
+.contact-box h2{font-size:clamp(38px,5vw,68px);line-height:1;letter-spacing:-.05em;margin:0 0 18px}
+.contact-box p{font-size:20px;max-width:56ch}
+.contact-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-end}
+.contact .btn-primary{background:#1e1719;color:#fff}
+.contact .btn-outline{background:transparent;border:2px solid #1e1719;color:#1e1719}
+footer{padding:28px 0 38px;background:#f4e8ec}
+footer .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .muted{color:var(--muted)}
+footer .logo-image{width:220px}
+
+@media (max-width:1100px){
+  nav{grid-template-columns:auto auto auto;}
+  .menu{gap:22px;font-size:14px}
+  .hero-stage{grid-template-columns:1fr;min-height:auto;padding-right:32px}
+  .hero-visual{min-height:430px}
+  .figure-top{right:180px;top:-96px}
+  .browser-card{right:110px}
+  .figure-bottom{right:24px}
+  .section-head,.about-grid,.contact-box{grid-template-columns:1fr}
+  .contact-actions{justify-content:flex-start}
+}
+@media (max-width:860px){
+  header{background:rgba(219,126,151,.98)}
+  nav{grid-template-columns:auto auto;grid-template-areas:'logo toggle' 'menu menu' 'contacts contacts';align-items:center;padding:14px 0;}
+  .logo{grid-area:logo;font-size:24px}
+  .mobile-toggle{display:block;grid-area:toggle;justify-self:end}
+  .menu{grid-area:menu;display:none;flex-direction:column;align-items:flex-start;gap:14px;padding:12px 0 0}
+  .menu.open{display:flex}
+  .top-contacts{grid-area:contacts;justify-content:flex-start;padding-top:10px}
+  .hero{min-height:auto}
+  .hero-label{padding-top:28px;font-size:17px}
+  .hero-stage{padding:38px 24px 24px;border-radius:24px}
+  .hero-copy h1{font-size:clamp(42px,14vw,70px)}
+  .hero-copy p{font-size:18px}
+  .hero-visual{min-height:330px}
+  .browser-card{right:18px;top:28px;width:min(330px,88%)}
+  .browser-body{grid-template-columns:112px 1fr;padding:16px}
+  .browser-photo{height:154px}
+  .browser-text strong{font-size:27px}
+  .figure-top{width:130px;height:176px;right:110px;top:-72px}
+  .figure-top::before{left:38px;top:8px;width:48px;height:48px}
+  .figure-bottom{width:190px;height:260px;right:-6px}
+  .figure-bottom::before{left:54px;top:-40px;width:72px;height:72px}
+  .hero-shadow{right:52px;top:220px;width:230px;height:230px}
+  .stats{grid-template-columns:1fr;}
+  .grid,.projects,.reviews-grid{grid-template-columns:1fr}
+}
+
+/* First screen: original photographic reference, real HTML typography and navigation. */
+header{position:relative;background:#d97791;backdrop-filter:none}
+header .wrap{width:94%;max-width:none}
+header nav{min-height:94px;gap:24px;grid-template-columns:auto 1fr auto}
+header .logo{color:#70112f}
+header .logo-image{width:clamp(250px,18vw,370px)}
+
+
+header .menu{gap:clamp(16px,2.2vw,44px);font-size:clamp(14px,1.15vw,21px);color:#191417}
+header .top-contacts{gap:18px}
+header .icon-link{background:none;border:0;width:42px;height:42px;border-radius:8px;display:grid;place-items:center}
+header .icon-link svg{width:31px;height:31px;stroke:#1f1719;stroke-width:2.1}
+.hero-shell{padding:0;border:0;background:#db7c96;overflow:hidden}
+.hero-reference{position:relative;isolation:isolate;width:100%;min-height:560px;aspect-ratio:2048/1001;overflow:hidden;background:linear-gradient(180deg,transparent 29.25%,#f0dedf 29.25%,#f0dedf 82.75%,transparent 82.75%),linear-gradient(110deg,#d6758e,#e489a0 50%,#d57590)}
+.hero-reference::after{content:'';position:absolute;inset:82.75% 0 0;z-index:-2;background:linear-gradient(180deg,#c9607e,#d97a94 60%,#e393a9)}
+.reference-scene{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;clip-path:polygon(60.1% 3%,68% 3%,68% 28%,83% 28%,83% 100%,44% 100%,44% 29.25%,49% 24%,50% 13%,60.1% 13%)}
+.reference-scene img{width:100%;height:100%;max-width:none;object-fit:fill}
+.hero-reference .hero-label{position:absolute;left:7.5%;top:22.5%;padding:0;font-size:clamp(17px,1.45vw,28px);font-weight:500;line-height:1.2;z-index:2}
+.hero-reference .hero-copy{position:absolute;left:7.5%;top:35.1%;width:43%;max-width:780px;z-index:2}
+.hero-reference .hero-copy h1{font-family:Arial,sans-serif;font-size:clamp(42px,5.05vw,100px);font-weight:800;letter-spacing:-.06em;line-height:1.02;margin:0 0 3.1%;color:#171416}
+.hero-reference .hero-copy h1 em{font-weight:700;font-style:italic}
+.hero-reference .hero-copy p{font-size:clamp(17px,1.56vw,31px);line-height:1.25;letter-spacing:-.025em;margin:0 0 6%;max-width:690px;color:#21191c}
+.hero-reference .actions{gap:clamp(15px,2vw,38px)}
+.hero-reference .btn-primary{background:#890d3b;color:white;box-shadow:none;padding:clamp(12px,1.15vw,21px) clamp(20px,2.1vw,40px);font-size:clamp(15px,1.45vw,27px);line-height:1.15;border:none}
+.hero-reference .btn-link{font-size:clamp(15px,1.45vw,27px);line-height:1.15;font-weight:500}
+.hero-stats{padding:25px 0 0}.hero-stats .stats{margin:0}
+@media(max-width:1100px) and (min-width:861px){header nav{gap:12px}header .menu{gap:12px}header .top-contacts{gap:8px}.hero-reference{aspect-ratio:auto;height:570px}.hero-reference .hero-copy{width:45%}.hero-reference .hero-copy h1{font-size:clamp(40px,5.1vw,60px)}}
+@media(max-width:860px){header nav{min-height:68px;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:'logo contacts toggle' 'menu menu menu';gap:10px;padding:12px 0}header .logo-image{width:clamp(180px,46vw,250px)}header .top-contacts{grid-area:contacts;padding:0;gap:4px}header .icon-link{width:34px;height:34px}header .icon-link svg{width:24px;height:24px}header .mobile-toggle{font-size:13px;padding:7px 9px}header .menu{align-items:flex-start;gap:15px;padding:12px 0} .hero-reference{min-height:0;aspect-ratio:auto;display:flex;flex-direction:column;background:#f0dedf}.hero-reference::after{display:none}.hero-reference .hero-label{position:relative;left:auto;top:auto;padding:25px 6% 18px;background:#dc8198;font-size:16px}.hero-reference .hero-copy{position:relative;left:auto;top:auto;width:auto;max-width:none;padding:30px 6% 26px}.hero-reference .hero-copy h1{font-size:clamp(39px,8.5vw,66px);margin-bottom:17px}.hero-reference .hero-copy p{font-size:18px;line-height:1.35;margin-bottom:24px}.hero-reference .actions{gap:16px}.reference-scene{position:relative;order:3;inset:auto;z-index:0;height:clamp(300px,75vw,530px);background:linear-gradient(180deg,#dc8198 0 29.25%,#f0dedf 29.25% 82.75%,#d3738e 82.75%);clip-path:none}.reference-scene img{position:absolute;width:200%;height:100%;left:-85%;clip-path:polygon(60.1% 3%,68% 3%,68% 28%,83% 28%,83% 100%,44% 100%,44% 29.25%,49% 24%,50% 13%,60.1% 13%)}.hero-stats .stats{grid-template-columns:repeat(3,1fr);gap:8px}.hero-stats .stats .item{padding:14px 9px;border-radius:12px;font-size:12px}.hero-stats .stats strong{font-size:30px}}
+@media(max-width:390px){header .logo-image{width:160px}header .top-contacts{gap:0}header .icon-link{width:30px;height:30px}.hero-reference .actions{gap:15px}.hero-reference .btn-primary{padding:13px 17px}.hero-reference .btn-link{font-size:14px}}
+
+
+.reference-scene{clip-path:none}
+.reference-scene img{clip-path:none;mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%222048%22%20height%3D%221001%22%20viewBox%3D%220%200%202048%201001%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22f%22%20x%3D%22-20%25%22%20y%3D%22-20%25%22%20width%3D%22140%25%22%20height%3D%22140%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%2211%22%2F%3E%3C%2Ffilter%3E%3Cmask%20id%3D%22m%22%3E%3Crect%20width%3D%222048%22%20height%3D%221001%22%20fill%3D%22black%22%2F%3E%3Cg%20fill%3D%22white%22%20filter%3D%22url%28%23f%29%22%3E%3Cpath%20d%3D%22M920%20116H2100V1050H920Z%22%2F%3E%3Crect%20x%3D%221228%22%20y%3D%2233%22%20width%3D%22155%22%20height%3D%22123%22%20rx%3D%2212%22%2F%3E%3C%2Fg%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Crect%20width%3D%222048%22%20height%3D%221001%22%20fill%3D%22white%22%20mask%3D%22url%28%23m%29%22%2F%3E%3C%2Fsvg%3E");mask-size:100% 100%;mask-repeat:no-repeat}
+.hero-reference{background:linear-gradient(180deg,transparent 29.25%,#efdcde 29.25%,#efdcde 82.75%,transparent 82.75%),linear-gradient(105deg,#d8728a,#e7829b 55%,#d67187)}
+.hero-reference::after{background:linear-gradient(180deg,#c9637c,#cd607a 55%,#d76d85)}
+@media(min-width:861px){.hero-reference .hero-copy{top:34.5%;width:42%}.hero-reference .hero-copy h1{font-size:clamp(40px,4.75vw,94px);margin-bottom:3%}.hero-reference .hero-copy p{font-size:clamp(17px,1.48vw,29px);margin-bottom:5%}.hero-reference .actions{gap:clamp(15px,1.8vw,35px)}}
+@media(max-width:860px){.reference-scene img{clip-path:none}}
+
+.preview{position:relative}.preview img[hidden]{display:none}.preview .fallback{display:none;position:absolute;inset:0;place-items:center;padding:20px;text-align:center;color:var(--ink)}.preview img[hidden]+.fallback{display:grid}</style>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="canonical" href="https://contentica.art/">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Основная навигация">
+    <a class="logo" href="#top" aria-label="Contentica.art — на главную"><img class="logo-image" src="assets/logo.png" alt="contentica.art"></a>
+    <button class="mobile-toggle" aria-expanded="false" aria-controls="menu">Меню</button>
+    <div class="menu" id="menu">
+      <a href="#works">Портфолио</a>
+      <a href="#sites">Сайты</a>
+      <a href="#marketing">Маркетинг</a>
+      <a href="#about">Обо мне</a>
+      <a href="#reviews">Отзывы</a>
+    </div>
+    <div class="top-contacts" aria-label="Ссылки на мессенджеры">
+      <a class="icon-link" href="https://t.me/+79112893930" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram">
+        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.2 4.4 18.3 18c-.2 1-.8 1.2-1.6.8l-4.3-3.2-2.1 2c-.2.2-.4.4-.8.4l.3-4.5 8.3-7.5c.4-.3-.1-.5-.6-.2L7.3 12.1l-4.3-1.3c-.9-.3-1-.9.2-1.4L19.5 3c.8-.3 2 .2 1.7 1.4Z"/></svg>
+      </a>
+      <a class="icon-link" href="https://wa.me/79112893930" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp">
+        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a8.9 8.9 0 0 1-4.5-1.2L3.4 21l1.2-4A9 9 0 1 1 12 21Z"/><path d="M9.1 8.6c.2-.5.5-.5.8-.5h.7c.2 0 .4.1.5.4l.7 1.6c.1.3.1.5 0 .7l-.4.7c-.1.2-.1.4 0 .6.4.7.9 1.3 1.5 1.9.2.2.4.2.6.1l.7-.4c.2-.1.5-.1.7 0l1.6.7c.3.1.4.3.4.5v.7c0 .3-.1.6-.5.8-.6.3-1.7.3-3.1-.3-1.1-.5-2.3-1.4-3.4-2.5-1.1-1.1-2-2.3-2.5-3.4-.6-1.4-.6-2.5-.3-3.1Z"/></svg>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero-shell" aria-label="Главный экран">
+    <div class="hero-reference">
+      <div class="reference-scene" aria-hidden="true"><img src="assets/hero.webp" alt="" fetchpriority="high"></div>
+      <div class="hero-label">Сайты для частных специалистов</div>
+      <div class="hero-copy">
+        <h1>Сайты и маркетинг<br><em>со смыслом.</em></h1>
+        <p>Помогаю бизнесу и частным специалистам понятно рассказывать о себе, выделяться среди конкурентов и превращать интерес аудитории в обращения.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contact">Обсудить проект ↗</a>
+          <a class="btn btn-link" href="#works">Смотреть работы</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="section-wrap hero-stats">
+    <div class="stats">
+      <div class="item"><strong>14+</strong><span>лет в дизайне и рекламе</span></div>
+      <div class="item"><strong>10+</strong><span>лет в маркетинге и SMM</span></div>
+      <div class="item"><strong>2024</strong><span>старт проекта Contentica.art</span></div>
+    </div>
+  </div>
+
+  <section id="works">
+    <div class="section-wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">01 / Портфолио</div>
+          <h2>Разные проекты.<br>Единый подход.</h2>
+        </div>
+        <p>От визуальной упаковки эксперта до сайта компании: соединяю эстетику с логикой бизнеса.</p>
+      </div>
+      <div class="grid projects">
+        <article class="card">
+          <a class="preview" href="https://a1m.am/" target="_blank" rel="noopener noreferrer"><img src="https://image.thum.io/get/width/1200/crop/750/noanimate/https://a1m.am/" alt="Превью сайта A1 Machinery" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"><span class="fallback">Превью сайта A1 Machinery · Открыть сайт ↗</span></a>
+          <div class="card-body"><h3>A1 Machinery</h3><p>Многоязычный сайт компании по продаже строительной техники.</p><a class="card-link" href="https://a1m.am/" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a></div>
+        </article>
+        <article class="card">
+          <a class="preview" href="https://www.larisaleneschmidt.com/" target="_blank" rel="noopener noreferrer"><img src="https://image.thum.io/get/width/1200/crop/750/noanimate/https://www.larisaleneschmidt.com/" alt="Превью сайта Larisa Leneschmidt Art" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"><span class="fallback">Превью сайта Larisa Leneschmidt Art · Открыть сайт ↗</span></a>
+          <div class="card-body"><h3>Larisa Leneschmidt — Art</h3><p>Сайт художницы с портфолио авторских картин.</p><a class="card-link" href="https://www.larisaleneschmidt.com/" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a></div>
+        </article>
+        <article class="card">
+          <a class="preview" href="https://fabrikastily.ru/" target="_blank" rel="noopener noreferrer"><img src="https://image.thum.io/get/width/1200/crop/750/noanimate/https://fabrikastily.ru/" alt="Превью сайта Фабрика Стиль" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"><span class="fallback">Превью сайта Фабрика Стиль · Открыть сайт ↗</span></a>
+          <div class="card-body"><h3>Фабрика Стиль</h3><p>Сайт изготовления корпусной мебели на заказ.</p><a class="card-link" href="https://fabrikastily.ru/" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a></div>
+        </article>
+        <article class="card">
+          <a class="preview" href="https://leneschmidt-foto.de/" target="_blank" rel="noopener noreferrer"><img src="https://image.thum.io/get/width/1200/crop/750/noanimate/https://leneschmidt-foto.de/" alt="Превью сайта Larisa Leneschmidt Foto" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"><span class="fallback">Превью сайта Larisa Leneschmidt Foto · Открыть сайт ↗</span></a>
+          <div class="card-body"><h3>Larisa Leneschmidt — Foto</h3><p>Сайт фотографа на немецком языке с портфолио и тарифами.</p><a class="card-link" href="https://leneschmidt-foto.de/" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="sites">
+    <div class="section-wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">02 / Сайты</div>
+          <h2>Сайт под вашу задачу.</h2>
+        </div>
+        <p>Продумываю позиционирование, структуру, тексты и дизайн. Собираю адаптивный сайт и помогаю подготовить его к запуску.</p>
+      </div>
+      <div class="grid">
+        <article class="card service-card"><h3>Одностраничный сайт</h3><p>Лендинг для услуги, продукта, специалиста или рекламной кампании.</p><div class="price">80 000 ₽</div><a class="btn-inline" href="#contact">Обсудить ↗</a></article>
+        <article class="card service-card"><h3>Многостраничный сайт</h3><p>Для бизнеса с несколькими направлениями, услугами или большим объемом информации.</p><div class="price">от 150 000 ₽</div><a class="btn-inline" href="#contact">Обсудить ↗</a></article>
+        <article class="card service-card"><h3>Интернет-магазин</h3><p>Каталог, карточки товаров и сценарий заказа. Интеграции согласовываются отдельно.</p><div class="price">от 170 000 ₽</div><a class="btn-inline" href="#contact">Обсудить ↗</a></article>
+        <article class="card service-card"><h3>Дизайн сайта</h3><p>Визуальная концепция и адаптивные макеты для вашей команды разработки.</p><div class="price">от 60 000 ₽</div><a class="btn-inline" href="#contact">Обсудить ↗</a></article>
+        <article class="card service-card"><h3>Экспресс-сайт</h3><p>Компактный сайт на основе готовой структуры для быстрого старта.</p><div class="price">от 40 000 ₽</div><a class="btn-inline" href="#contact">Обсудить ↗</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="marketing">
+    <div class="section-wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">03 / Маркетинг</div>
+          <h2>Не просто контент.<br>Система коммуникации.</h2>
+        </div>
+        <p>Помогаю выстроить целостное присутствие бренда: от стратегии до материалов, которые увидит ваша аудитория.</p>
+      </div>
+      <div class="grid">
+        <article class="card marketing-card"><h3>Маркетинговая стратегия</h3><p>Анализ аудитории и конкурентов, позиционирование, офферы, выбор каналов коммуникации.</p></article>
+        <article class="card marketing-card"><h3>SMM и контент-стратегия</h3><p>Рубрикатор, контент-планы, сценарии Reels, тексты постов и Stories.</p></article>
+        <article class="card marketing-card"><h3>Визуальная упаковка</h3><p>Оформление профиля, дизайн публикаций, каруселей и рекламных материалов.</p></article>
+        <article class="card marketing-card"><h3>AI-контент</h3><p>Креативные концепции, визуалы и адаптация материалов с помощью современных AI-инструментов.</p></article>
+        <article class="card marketing-card"><h3>Аудит и консультации</h3><p>Разбор сайта, социальных сетей и коммуникации бренда с конкретными рекомендациями.</p></article>
+        <article class="card marketing-card"><h3>Презентации для бизнеса</h3><p>Структура, тексты и дизайн коммерческих предложений и презентаций услуг.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-wrap about-grid">
+      <div class="about-photo"><img src="assets/portrait.webp" alt="Гульнара, основатель Contentica.art"></div>
+      <div class="about-copy">
+        <div class="kicker">04 / Обо мне</div>
+        <h2>Меня зовут Гульнара.</h2>
+        <p>Я дизайнер по образованию, маркетолог, контент-стратег и основатель Contentica.art. Более 14 лет работаю в сфере дизайна и рекламы.</p>
+        <p>С 2018 по 2024 год развивала собственный проект, аудитория которого выросла до 3 600 подписчиков в Instagram. Этот опыт помогает мне смотреть на проекты не только глазами дизайнера, но и со стороны предпринимателя.</p>
+        <p>С 2024 года развиваю Contentica.art. Работаю с сайтами, контентом и визуальной коммуникацией, использую современные AI-инструменты и продолжаю профессиональное обучение.</p>
+        <p><strong>Мои принципы:</strong> системность, ответственность, внимание к деталям и уважение к задачам клиента.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="section-wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">05 / Отзывы</div>
+          <h2>Что говорят клиенты</h2>
+        </div>
+        <p>Мне важно, чтобы итоговый результат был не просто красивым, а действительно удобным и полезным для бизнеса.</p>
+      </div>
+      <div class="reviews-grid">
+        <article class="review"><strong>Лариса Ленешмидт</strong><span class="role">сайт и Instagram под ключ</span><p>Гульнара, спасибо тебе за мой сайт и за то, как ты ведёшь мой Instagram! Мне как фотографу важно, чтобы человек мог спокойно рассмотреть портреты и почувствовать, близок ли ему мой стиль. Именно таким я и хотела видеть свой сайт.</p><p>А в Instagram ты помогаешь показать ещё и то, что происходит за кадром. И тексты, и макеты отражают моё видение. Теперь я не трачу кучу энергии на создание контента и могу спокойно заниматься своей основной работой - снимать портреты.</p></article>
+        <article class="review"><strong>Ренат Г.</strong><span class="role">сайт строительной техники «A1 Machinery»</span><p>Задача была конкретная - показать, какую строительную технику мы продаём и как с нами связаться. Гульнара сделала сайт на трёх языках. Для нас это особенно удобно, потому что с заказчиками мы общаемся на армянском, русском и английском. Теперь, когда человек спрашивает, чем мы занимаемся, я просто отправляю ему ссылку.</p></article>
+        <article class="review"><strong>Андрей и Анастасия Климовы</strong><span class="role">сайт «Фабрики Стиль»</span><p>Гульнара, спасибо за сайт! Из снимков у нас было только то, что Настя успевала сфотографировать на телефон после сборки.</p><p>То что ты сама сделала ретушь фотографий, подготовила макеты и собрала из этого наше портфолио - очень нас выручило. Мы сэкономили и на услугах профессионального фотографа, и на времени - не пришлось договариваться с заказчиками, чтобы снова приехать к ним на съёмку.</p><p>А теперь, когда нас просят показать, например, кухни, мы просто отправляем ссылку на нужный раздел. И нам обоим нравится, что главное место на сайте заняла именно наша мебель.</p></article>
+        <article class="review"><strong>Марина Н.</strong><span class="role">сайт для бухгалтера и контент для Instagram</span><p>Гульнара, спасибо вам за сайт и за помощь с Instagram. Я легко могу ответить на вопрос клиента, а вот написать о себе на сайте оказалось сложнее.</p><p>Вы помогли мне простыми словами объяснить, чем я могу помочь предпринимателю и в каких случаях ко мне стоит обратиться.</p><p>И для Instagram нашли хороший подход - берём вопросы, которые мне задают на консультациях, и отвечаем на них простым языком. Мне нравится, что я могу поделиться тем, что знаю, и мне не приходится самой сидеть над каждым постом.</p></article>
+        <article class="review"><strong>Виктория З.</strong><span class="role">ведение Instagram под ключ</span><p>Гульнара, спасибо, что взяла мой Instagram на себя! Раньше я могла весь день откладывать сторис, а вечером открыть телефон и опять думать, что же выложить.</p><p>Теперь, когда ты заранее присылаешь темы, тексты и готовые макеты, я спокойно всё смотрю, иногда добавляю что-то от себя и возвращаюсь к своим делам. Как же приятно вечером открыть Instagram просто потому, что хочется!</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="section-wrap contact-box">
+      <div>
+        <div class="kicker" style="color:#2b171f">06 / Контакты</div>
+        <h2>Обсудим ваш проект.</h2>
+        <p>Если вам нужен сайт, упаковка услуг, контент или маркетинговая система для продвижения — напишите в удобный мессенджер.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="https://t.me/+79112893930" target="_blank" rel="noopener noreferrer">Написать в Telegram ↗</a>
+        <a class="btn btn-outline" href="https://wa.me/79112893930" target="_blank" rel="noopener noreferrer">Написать в WhatsApp ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="section-wrap footer-inner">
+    <a class="logo" href="#top" aria-label="Contentica.art — наверх"><img class="logo-image" src="assets/logo.png" alt="contentica.art"></a>
+    <div class="muted">© 2026 Contentica.art</div>
+    <div class="muted">ИП Сагадиева Г.Ш.</div>
+  </div>
+</footer>
+
+<script>
+const toggle = document.querySelector('.mobile-toggle');
+const menu = document.querySelector('#menu');
+if (toggle && menu) {
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    menu.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+}
+</script>
+</body>
+</html>
